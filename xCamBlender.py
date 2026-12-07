@@ -99,7 +99,7 @@ def importXCam(mayacamfile, camName, image_path, is_image_sequence):
     bpy.ops.mesh.primitive_plane_add(size=imx)
     xplane = bpy.context.object
     xplane.name = camName+"_plane"   
-    xplane.scale[1] = imx/imy
+    xplane.scale[1] = imy/imx
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
 
