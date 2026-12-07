@@ -99,6 +99,10 @@ def importXCam(mayacamfile, camName, image_path, is_image_sequence):
     bpy.ops.mesh.primitive_plane_add(size=imx)
     xplane = bpy.context.object
     xplane.name = camName+"_plane"   
+    # Lock rotation: the plane's orientation is fixed by the calibration; only
+    # translation along the camera axis (Limit Location constraint) and driven
+    # scale should ever change.
+    xplane.lock_rotation = (True, True, True)
     xplane.scale[1] = imy/imx
     bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 
